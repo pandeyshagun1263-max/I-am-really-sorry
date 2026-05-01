@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For You ❤️</title>
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+text-align:center;
+background:linear-gradient(135deg,#ffdce6,#ffeef5);
+overflow:hidden;
+color:#222;
+}
+
+.container{
+margin-top:80px;
+padding:20px;
+}
+
+h1{
+color:#ff2d75;
+text-shadow:0 0 10px pink;
+}
+
+input{
+padding:12px;
+font-size:20px;
+width:220px;
+text-align:center;
+border-radius:10px;
+border:2px solid #ff7aa8;
+outline:none;
+}
+
+button{
+padding:12px 20px;
+font-size:16px;
+border:none;
+border-radius:10px;
+background:#ff4d88;
+color:white;
+cursor:pointer;
+margin-top:15px;
+}
+
+#hint{
+margin-top:15px;
+font-size:18px;
+color:#cc0052;
+min-height:30px;
+}
+
+#messageBox{
+display:none;
+max-width:800px;
+margin:40px auto;
+padding:20px;
+background:rgba(255,255,255,0.7);
+border-radius:20px;
+box-shadow:0 0 20px rgba(255,105,180,.4);
+}
+
+#typed{
+white-space:pre-line;
+font-size:20px;
+line-height:1.7;
+}
+
+.sparkle{
+position:fixed;
+font-size:22px;
+animation:pop 1s linear forwards;
+}
+
+@keyframes pop{
+0%{opacity:1;transform:scale(1);}
+100%{opacity:0;transform:translateY(-40px) scale(2);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>🔐 Crack The Code ❤️</h1>
+<p>Enter the 6-digit code to unlock my message</p>
+
+<input type="password" id="pass" maxlength="6" placeholder="******">
+<br>
+<button onclick="checkPass()">Unlock</button>
+
+<div id="hint"></div>
+</div>
+
+<div id="messageBox">
+<h1>💌 For You</h1>
+<div id="typed"></div>
+</div>
+
+<script>
+const correct = "232719";
+let wrongCount = 0;
+
+function checkPass(){
+let val = document.getElementById("pass").value;
+
+if(val === correct){
+document.querySelector(".container").style.display="none";
+document.getElementById("messageBox").style.display="block";
+startSparkles();
+typeMsg();
+}else{
+wrongCount++;
+showHint();
+}
+}
+
+function showHint(){
+let hint = document.getElementById("hint");
+
+if(wrongCount==1){
+hint.innerText="❌ Wrong code. Hint: first two digits = a special memory.";
+}
+else if(wrongCount==2){
+hint.innerText="💋 Hint: First two digits = when we first kissed.";
+}
+else if(wrongCount==3){
+hint.innerText="🎂 Hint: Middle two digits = her birthday date.";
+}
+else if(wrongCount==4){
+hint.innerText="🎂 Hint: Last two digits = my birthday date.";
+}
+else{
+hint.innerText="❤️ Arrange: Kiss Day + Her Birthday + My Birthday";
+}
+}
+
+let msg = `what i did is extremely wrong, i know i am wrong and dont want to justify it.
+
+I am really sorry, now i will be living by the three rules,
+
+1st control myself and always be honest with you
+
+2nd never ever lose my control
+control and yell at you
+
+3rd i love you
+
+Me time is us time. ❤️`;
+
+let i=0;
+
+function typeMsg(){
+if(i < msg.length){
+document.getElementById("typed").innerHTML += msg.charAt(i);
+i++;
+setTimeout(typeMsg,30);
+}
+}
+
+function startSparkles(){
+setInterval(()=>{
+let s=document.createElement("div");
+s.className="sparkle";
+s.innerHTML="✨";
+s.style.left=Math.random()*window.innerWidth+"px";
+s.style.top=Math.random()*window.innerHeight+"px";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),1000);
+},250);
+}
+</script>
+
+</body>
+</html>
